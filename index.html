@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Tailor — AI-Powered Resume Optimization</title>
+    <meta name="description" content="Paste a job listing and your LaTeX resume to instantly tailor it with ATS-optimized keywords using AI." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Ambient background orbs -->
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+
+    <header class="header" id="header">
+      <div class="header__logo">
+        <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <span>Resume Tailor</span>
+      </div>
+      <p class="header__tagline">AI-powered resume optimization for every job listing</p>
+    </header>
+
+    <main class="main" id="main">
+      <!-- Input Section -->
+      <section class="input-section" id="input-section">
+        <div class="panel panel--job" id="panel-job">
+          <div class="panel__header">
+            <div class="panel__icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <h2 class="panel__title">Job Listing</h2>
+          </div>
+          <textarea
+            id="job-listing"
+            class="panel__textarea"
+            placeholder="Paste the full job listing here...&#10;&#10;Include the job title, requirements, responsibilities, and qualifications for best results."
+            spellcheck="false"
+          ></textarea>
+          <div class="panel__footer">
+            <span class="panel__char-count" id="job-char-count">0 characters</span>
+          </div>
+        </div>
+
+        <div class="panel panel--resume" id="panel-resume">
+          <div class="panel__header">
+            <div class="panel__icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h2 class="panel__title">LaTeX Resume</h2>
+          </div>
+          <textarea
+            id="latex-resume"
+            class="panel__textarea panel__textarea--mono"
+            placeholder="Paste your LaTeX resume source code here...&#10;&#10;\documentclass{article}&#10;\begin{document}&#10;  ...&#10;\end{document}"
+            spellcheck="false"
+          ></textarea>
+          <div class="panel__footer">
+            <span class="panel__char-count" id="resume-char-count">0 characters</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Button -->
+      <div class="action-bar" id="action-bar">
+        <button class="btn btn--primary" id="tailor-btn" type="button">
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span class="btn__text">Tailor My Resume</span>
+          <div class="btn__loader" id="btn-loader">
+            <div class="spinner"></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-toast" id="error-toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        <span id="error-message"></span>
+      </div>
+
+      <!-- Results Section -->
+      <section class="results-section hidden" id="results-section">
+        <!-- Keywords -->
+        <div class="results-card" id="keywords-card">
+          <div class="results-card__header">
+            <h3 class="results-card__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="9" x2="20" y2="9"/>
+                <line x1="4" y1="15" x2="20" y2="15"/>
+                <line x1="10" y1="3" x2="8" y2="21"/>
+                <line x1="16" y1="3" x2="14" y2="21"/>
+              </svg>
+              Extracted Keywords
+            </h3>
+            <span class="results-card__badge" id="keyword-count">0</span>
+          </div>
+          <div class="keywords-grid" id="keywords-grid"></div>
+        </div>
+
+        <!-- Tailored Resume Output -->
+        <div class="results-card" id="output-card">
+          <div class="results-card__header">
+            <h3 class="results-card__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              Tailored LaTeX Resume
+            </h3>
+            <div class="results-card__actions">
+              <button class="btn btn--icon" id="copy-btn" title="Copy to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+              <button class="btn btn--icon" id="download-btn" title="Download .tex file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Download .tex</span>
+              </button>
+            </div>
+          </div>
+          <pre class="output-code" id="output-code"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer">
+      <p>Powered by OpenAI GPT-4o &middot; Your data is never stored</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
